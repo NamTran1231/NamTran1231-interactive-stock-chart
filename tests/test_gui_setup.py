@@ -40,8 +40,8 @@ from src.ui.main_window import MainWindow
 
 app = QApplication([])
 window = MainWindow()
-assert window.windowTitle() == 'Stock Chart — M2'
-assert window.width() == 960 and window.height() == 600
+assert window.windowTitle() == 'Stock Chart — DSA Engine'
+assert window.width() == 1240 and window.height() == 720
 assert window.centralWidget() is not None
 window.show()
 app.processEvents()
@@ -284,6 +284,48 @@ assert not canvas.grab().isNull()
 canvas.close()
 """)
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_m4_replay_m5_grouping_and_dsa_inspector(self):
+        result = self.run_offscreen("""
+from PyQt6.QtWidgets import QApplication
+from src.core.synthetic_data import generate_synthetic_candles
+from src.ui.main_window import MainWindow
+
+app = QApplication([])
+candles = generate_synthetic_candles(2000, seed=42)
+window = MainWindow(candles=candles)
+window.show()
+app.processEvents()
+
+# M5: 2000 candles in ~800px plot must activate dense OHLCV grouping (> 1x).
+assert window.canvas.last_group_size > 1, window.canvas.last_group_size
+
+# M4: Switch to replay mode, step, live update, and stale tick.
+window._replay_mode_action.setChecked(True)
+app.processEvents()
+assert window.controller.cursor == 10
+assert len(window.controller.active_candles) == 10
+
+window._step_once()
+app.processEvents()
+assert window.controller.cursor == 11
+
+window._simulate_same_timestamp_update()
+app.processEvents()
+assert window.controller.snapshot().replace_count == 1
+
+window._simulate_stale_candle()
+app.processEvents()
+assert window.controller.snapshot().rejected_count == 1
+
+# M5: In-app benchmark runner populates rows and matches oracle.
+rows = window.inspector.run_live_benchmark()
+assert len(rows) == 3 and all(r.all_matched for r in rows)
+window.close()
+print('M4/M5 GUI integration passed')
+""")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("M4/M5 GUI integration passed", result.stdout)
 
 
 if __name__ == "__main__":
