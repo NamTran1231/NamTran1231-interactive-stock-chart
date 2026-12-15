@@ -20,7 +20,7 @@ Nếu chỉ có vài chục cây nến thì làm cách thông thường vẫn ch
 
 ---
 
-## 2. Sơ Đồ Tổng Quan (Nhìn 5 Giây Là Hiểu)
+## 2. Sơ Đồ Tổng Quan
 
 ### Sơ đồ 1: Dữ liệu đi từ File CSV ra Màn hình qua 4 thành viên
 
