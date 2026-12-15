@@ -1,6 +1,35 @@
 # Interactive Stock Chart Engine — DSA Project
 
-A university project for four students: build an OHLCV candlestick application with **Python + PyQt6/QPainter**, custom data structures, correctness tests, complexity arguments, and reproducible measurements.
+A university project for four students (**Hưng, Phát, Dũng, Nam**): build an OHLCV candlestick application with **Python + PyQt6/QPainter**, custom data structures, correctness tests, complexity arguments, and reproducible measurements.
+
+## Quick Start for the Team (Sơ Đồ & Tài Liệu Thuyết Trình)
+
+- **Bản tổng quan chung (có sơ đồ Mermaid trực quan):** [docs/HUONG_DAN_THUYET_TRINH_CHI_TIET_VN.md](docs/HUONG_DAN_THUYET_TRINH_CHI_TIET_VN.md)
+- **4 file PDF riêng cho từng thành viên (`docs/pdf_rieng/`):**
+  - **1. Hưng (CSV & Ring Buffer):** [01_Hung_CSV_va_RingBuffer.pdf](docs/pdf_rieng/01_Hung_CSV_va_RingBuffer.pdf)
+  - **2. Phát (Segment Tree & Oracle):** [02_Phat_SegmentTree_va_Oracle.pdf](docs/pdf_rieng/02_Phat_SegmentTree_va_Oracle.pdf)
+  - **3. Dũng (Coordinate Mapping & OHLCV Aggregation):** [03_Dung_ToaDo_va_GopOHLCV.pdf](docs/pdf_rieng/03_Dung_ToaDo_va_GopOHLCV.pdf)
+  - **4. Nam (Stream Replay & Benchmarking):** [04_Nam_Replay_va_Benchmark.pdf](docs/pdf_rieng/04_Nam_Replay_va_Benchmark.pdf)
+- **Tài liệu học sâu & luyện tập CLI:** [docs/learning/README.md](docs/learning/README.md) · `python3 -m scripts.study_drills --member hung|phat|dung|nam`
+
+## Repository Structure
+
+```text
+├── src/
+│   ├── core/          # Candle, CSV loader, RingBuffer (Hưng), Coordinate math (Dũng), ReplayController (Nam)
+│   ├── algorithms/    # SegmentTree, RangeScan oracle (Phát), OHLCV aggregator (Dũng)
+│   ├── ui/            # PyQt6 MainWindow, ChartCanvasWidget, 4-Member DSA Inspector
+│   ├── main.py        # Desktop app entry point
+│   └── main_cli.py    # M1 CLI summary entry point
+├── benchmarks/        # Reproducible SegmentTree vs Linear Scan benchmark (~40x speedup at 10k)
+├── tests/             # 60 automated unit + GUI tests & deterministic CSV fixtures
+├── scripts/           # Interactive CLI study drills for all 4 members
+└── docs/
+    ├── HUONG_DAN_THUYET_TRINH_CHI_TIET_VN.md  # Main Vietnamese overview + Mermaid diagrams
+    ├── pdf_rieng/                             # 4 individual 2-page PDFs (Hưng, Phát, Dũng, Nam)
+    ├── learning/                              # Detailed study guides & cheat sheet
+    └── presentation_guide.md                  # English live demo script & Q&A
+```
 
 ## Current status
 
