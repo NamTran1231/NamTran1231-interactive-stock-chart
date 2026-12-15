@@ -14,12 +14,12 @@ Luồng chính **M0 → M1 → M2 → M3 → M4 → M5**. Sau khi chốt contrac
 
 | Mốc | Nhiệm vụ | Chủ trì | Điều kiện bắt đầu | Trạng thái |
 | --- | --- | --- | --- | --- |
-| M0 | Đồng bộ tài liệu, contracts và nghiên cứu | 4 + cả nhóm review | Đã đối chiếu remote | [x] Tài liệu đã merge PR #1/#2; rubric/deadline còn mở |
-| M1 | Candle, CSV loader, synthetic fixture, CLI summary | Hưng + Nam | M0 | [ ] Code/tests hoàn thiện 18/11; chờ review/merge và chạy lại trên máy nhóm |
-| M2 | Chart nhỏ, axes, pan/zoom/hover, clipping | 2 + 4 | M1 | [ ] Chưa nghiệm thu |
-| M3 | Custom Ring Buffer/Segment Tree; scan oracle; autoscale | 1 + 3 + 2 | Contracts M1; tích hợp sau M2 | [ ] Chưa nghiệm thu |
-| M4 | Timer replay, controls và append/replace | 4 + 1 + 3 | M3 | [ ] Chưa nghiệm thu |
-| M5 | OHLCV grouping, benchmark và report | 4 + cả nhóm | M4 đúng | [ ] Chưa nghiệm thu |
+| M0 | Đồng bộ tài liệu, contracts và nghiên cứu | 4 + cả nhóm review | Đã đối chiếu remote | [x] Hoàn thành (PR #1/#2) |
+| M1 | Candle, CSV loader, synthetic fixture, CLI summary | Hưng + Nam | M0 | [x] Hoàn thành (PR #3–#6; 19 tests đạt) |
+| M2 | Chart nhỏ, axes, pan/zoom/hover, clipping | Dũng + Nam | M1 | [x] Hoàn thành (PR #7, #11–#13; GUI tests đạt) |
+| M3 | Custom Ring Buffer/Segment Tree; scan oracle; autoscale | Hưng + Phát + Dũng | Contracts M1; tích hợp sau M2 | [x] Hoàn thành (PR #14–#19; tree autoscale + RingBuffer đạt) |
+| M4 | Timer replay, controls và append/replace | Nam + Hưng + Phát | M3 | [x] Hoàn thành (`ReplayController`, UI controls, live update/reject, tests đạt) |
+| M5 | OHLCV grouping, benchmark và report | Nam + Dũng + cả nhóm | M4 đúng | [x] Hoàn thành (`ohlcv_aggregator`, `coordinate_math`, `benchmark_queries`, DSA Inspector, hướng dẫn thuyết trình) |
 | M6 | Extension có mục đích | Theo extension | Lõi ổn định, còn thời gian | [ ] Tùy chọn |
 
 ### Acceptance criteria

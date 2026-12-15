@@ -1,17 +1,45 @@
 # Interactive Stock Chart Engine — DSA Project
 
-A university project for four students: build an OHLCV candlestick application with **Python + PyQt6/QPainter**, custom data structures, correctness tests, complexity arguments, and reproducible measurements.
+A university project for four students (**Hưng, Phát, Dũng, Nam**): build an OHLCV candlestick application with **Python + PyQt6/QPainter**, custom data structures, correctness tests, complexity arguments, and reproducible measurements.
+
+## Quick Start for the Team (Sơ Đồ & Tài Liệu Thuyết Trình)
+
+- **Bản tổng quan chung (có sơ đồ Mermaid trực quan):** [docs/HUONG_DAN_THUYET_TRINH_CHI_TIET_VN.md](docs/HUONG_DAN_THUYET_TRINH_CHI_TIET_VN.md)
+- **4 file PDF riêng cho từng thành viên (`docs/pdf_rieng/`):**
+  - **1. Hưng (CSV & Ring Buffer):** [01_Hung_CSV_va_RingBuffer.pdf](docs/pdf_rieng/01_Hung_CSV_va_RingBuffer.pdf)
+  - **2. Phát (Segment Tree & Oracle):** [02_Phat_SegmentTree_va_Oracle.pdf](docs/pdf_rieng/02_Phat_SegmentTree_va_Oracle.pdf)
+  - **3. Dũng (Coordinate Mapping & OHLCV Aggregation):** [03_Dung_ToaDo_va_GopOHLCV.pdf](docs/pdf_rieng/03_Dung_ToaDo_va_GopOHLCV.pdf)
+  - **4. Nam (Stream Replay & Benchmarking):** [04_Nam_Replay_va_Benchmark.pdf](docs/pdf_rieng/04_Nam_Replay_va_Benchmark.pdf)
+- **Tài liệu học sâu & luyện tập CLI:** [docs/learning/README.md](docs/learning/README.md) · `python3 -m scripts.study_drills --member hung|phat|dung|nam`
+
+## Repository Structure
+
+```text
+├── src/
+│   ├── core/          # Candle, CSV loader, RingBuffer (Hưng), Coordinate math (Dũng), ReplayController (Nam)
+│   ├── algorithms/    # SegmentTree, RangeScan oracle (Phát), OHLCV aggregator (Dũng)
+│   ├── ui/            # PyQt6 MainWindow, ChartCanvasWidget, 4-Member DSA Inspector
+│   ├── main.py        # Desktop app entry point
+│   └── main_cli.py    # M1 CLI summary entry point
+├── benchmarks/        # Reproducible SegmentTree vs Linear Scan benchmark (~40x speedup at 10k)
+├── tests/             # 60 automated unit + GUI tests & deterministic CSV fixtures
+├── scripts/           # Interactive CLI study drills for all 4 members
+└── docs/
+    ├── HUONG_DAN_THUYET_TRINH_CHI_TIET_VN.md  # Main Vietnamese overview + Mermaid diagrams
+    ├── pdf_rieng/                             # 4 individual 2-page PDFs (Hưng, Phát, Dũng, Nam)
+    ├── learning/                              # Detailed study guides & cheat sheet
+    └── presentation_guide.md                  # English live demo script & Q&A
+```
 
 ## Current status
 
-**Updated November 18, 2026:** PRs #3/#4 introduced the Candle model, CSV loader, and CLI. PR #5 completed model validation, CLI statistics, and M1 verification. This follow-up translates the M1 interface and documentation into English.
+**M0–M5 complete (60 passing tests, including all PyQt6 GUI tests).**
 
-- Implemented: immutable validated candles, CSV loading with row-specific errors, a synthetic fixture, terminal tables, and full-dataset statistics.
-- Verified: 19 unittest tests covering the model, CSV loader, and CLI subprocesses. See the [M1 completion report](docs/m1_completion.md).
-- M2 chart: PyQt6 displays a demo candle or candlesticks from a CSV, with price labels, UTC time labels, pan, zoom, and hover.
-- M3: the chart queries a custom Segment Tree for visible price bounds.
-- M3 also provides a fixed-capacity circular-array Ring Buffer for recent candles. It is ready for replay integration.
-- The CI workflow is still empty. An independent run on Hưng's or Nam's machine has not been confirmed.
+- **M1 (Hưng & Nam):** Immutable validated `Candle` model, CSV loader with line-specific errors, synthetic fixtures, and CLI summary.
+- **M2 (Dũng & Nam):** PyQt6/QPainter interactive candlestick chart with UTC/price axes, cursor-anchored zoom, pan, hover tooltips, and viewport clipping.
+- **M3 (Hưng, Phát & Dũng):** Custom circular-array `RingBuffer` (`O(1)` push, `O(K)` snapshot) and custom growable iterative `SegmentTree` (`O(N)` build, `O(log N)` query/update, amortized `O(log N)` append) verified against the `scan_range` oracle.
+- **M4 (Nam, Hưng & Phát):** Deterministic `ReplayController` with Play/Pause/Step/Restart/Speed controls, incremental append/same-timestamp replace/stale rejection, and live `RingBuffer` integration.
+- **M5 (Dũng, Nam & Team):** Global-bucket dense OHLCV aggregation (`O(G log N)` via `SegmentTree`), reproducible Segment Tree vs. Linear Scan benchmarks (~40x speedup at 10,000 candles), a **4-Member DSA Inspector** dock in the UI, and a [4-member presentation guide](docs/presentation_guide.md).
 
 ## First-release scope
 
@@ -79,32 +107,31 @@ The model rejects non-integer timestamps, boolean/non-finite numeric fields, inv
 
 Other scaffold files remain placeholders. The AAPL/BTC datasets are on the prototype branch; M1 uses the shared synthetic fixture in `tests/fixtures/`.
 
-## M2 desktop setup (English)
+## Desktop App & Benchmarks (M2–M5)
 
-The M2 desktop preview displays **one demo candle** when launched without a CSV. M1 remains usable without Qt. In an activated virtual environment, run from the repository root:
+In an activated virtual environment, install PyQt6 and launch from the repository root:
 
 ```bash
 python -m pip install -r requirements-gui.txt
-python -m src.main
-```
-
-Expected: a window titled `Stock Chart — M2`, initially 960 × 600. Closing the window ends the application. Run GUI commands on a graphical desktop; offscreen testing does not confirm on-screen appearance.
-
-To load the shared CSV into the window at startup:
-
-```bash
-python -m src.main --csv tests/fixtures/candles_valid.csv
-```
-
-The shared fixture displays 12 candlesticks and the status bar reads `Loaded 12 candles.` The right axis shows the visible price extremes and the bottom axis shows UTC time. Scroll over the plot to zoom around the pointer, drag with the left mouse button to pan after zooming, and pause over a candle slot to see its timestamp and OHLCV values. Use this deterministic fixture to try the controls with 100 candles:
-
-```bash
 python -m src.main --csv tests/fixtures/candles_m2_100.csv
 ```
 
-Zoom out to restore the full view. The chart redraws when resized, and hover clears outside the plot. An empty CSV displays `No candle data.` An invalid file is reported in the terminal before the window opens. This view is designed for small CSVs; dense views will use aggregation in M5.
+Other useful launch & benchmark commands:
 
-See [Nam's setup and Dũng's first task](docs/m2_setup_and_dung_task.md) for environment setup, the drawing checklist, and handoff instructions. Primary-source findings are recorded in [M2 GUI research](docs/m2_gui_setup_research.md).
+```bash
+# Launch directly with 10,000 synthetic candles (activates dense OHLCV grouping)
+python -m src.main --synthetic 10000
+
+# Run the reproducible SegmentTree vs Linear Scan benchmark from CLI
+python -m benchmarks.benchmark_queries
+
+# Run all 60 unit + GUI tests
+QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -v
+```
+
+Inside the desktop window (`Stock Chart — DSA Engine`), use the top toolbar to open CSVs, switch datasets, toggle **Replay Mode** (`Play`, `Step +1`, `Restart`, `Speed`), trigger **Live Update** (`O(log N)` same-timestamp replace) or **Stale Tick** (out-of-order rejection), and inspect all four members' algorithms live in the **DSA Inspector (4 Members)** side panel.
+
+See the [4-member presentation guide](docs/presentation_guide.md) for each team member's live demo steps and algorithm explanation script.
 
 ## Team documentation
 
