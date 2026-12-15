@@ -85,7 +85,7 @@ So sánh 300 lần truy vấn đoạn ngẫu nhiên giữa **Cây của Phát (`
 4. **6:00 – 9:00 (Dũng):** Zoom giữ chuột + Gộp nến → tab **3. Dũng**, chọn **Synthetic (10,000)** xem gộp rồi zoom về `1x`.
 5. **9:00 – 13:00 (Nam):** 3 luật nhận nến (**Live Update** + **Stale Tick**) + bấm **Run Benchmark** chứng minh ~40x + Q&A.
 
-### Lệnh chạy nhanh trên máy (từ `/home/nam/Downloads/DSA`)
+### Lệnh chạy nhanh (từ thư mục gốc của project)
 ```bash
 source .venv/bin/activate
 python -m src.main --csv tests/fixtures/candles_m2_100.csv   # Mở app demo 100 nến
