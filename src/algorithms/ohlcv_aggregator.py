@@ -56,12 +56,12 @@ def aggregate_visible_candles(
     """Group visible candles into globally aligned index buckets [j*g, (j+1)*g).
 
     Each bucket preserves OHLCV semantics:
-    - timestamp: first candle's timestamp
-    - open: first candle's open
-    - high: max high across bucket
-    - low: min low across bucket
-    - close: last candle's close
-    - volume: sum of volumes across bucket
+    - timestamp: first candle's timestamp.
+    - open: first candle's open.
+    - high: max high across bucket.
+    - low: min low across bucket.
+    - close: last candle's close.
+    - volume: sum of volumes across bucket.
 
     When ``segment_tree`` is supplied and ``group_size > 1``, each bucket queries
     min_low, max_high, and volume_sum in O(log N) instead of scanning all raw candles,
