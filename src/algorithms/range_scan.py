@@ -1,15 +1,15 @@
-"""Linear reference implementation for candle range queries."""
+"""Linear reference implementation for candle range queries"""
 
 from src.algorithms.range_stats import RangeStats
 from src.core.candle import Candle
 
 
 def scan_range(candles: list[Candle], left: int, right: int) -> RangeStats | None:
-    """Summarize [left, right), returning None for a valid empty range.
+    """Summarize[left, right), returning None for a valid empty range
 
     Invalid bounds raise IndexError. Scanning W selected candles takes
     O(W) time and O(1) auxiliary space. Empty queries and invalid bounds
-    are handled in constant time.
+    are handled in constant time
     """
     count = len(candles)
     if not 0 <= left <= right <= count:
